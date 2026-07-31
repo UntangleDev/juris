@@ -24,7 +24,7 @@ Add `juris` to `mix.exs` after the package is released:
 ```elixir
 def deps do
   [
-    {:juris, "~> 0.3.0"}
+    {:juris, "~> 0.4.0"}
   ]
 end
 ```
@@ -88,10 +88,19 @@ valid?(value)
 format(value)
 ```
 
+Every identifier module implements the `Juris.Identifier` behaviour. Code that
+selects an identifier type at runtime can use that behaviour as its module
+contract. The behaviour checks the callback surface at compile time. Each
+identifier module still owns its rules and display form.
+
 `compact/1` only normalises. Most modules remove ASCII spaces and change
 letters to uppercase. `Juris.GB.NhsNumber` also removes documented hyphen
 separators. `Juris.GB.Crn` adds required leading zeroes. No module removes tabs
 or arbitrary punctuation. Use `validate/1` when the input can be invalid.
+
+There is no public `normalise/1` alias. `compact/1` is the single public
+normalisation operation. Identifier-specific normalisation remains an internal
+concern.
 
 See each module's documentation for its complete contract and limits.
 

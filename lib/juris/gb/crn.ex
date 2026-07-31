@@ -32,6 +32,8 @@ defmodule Juris.GB.Crn do
       :forbidden_prefix
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @prefixes MapSet.new(~w(

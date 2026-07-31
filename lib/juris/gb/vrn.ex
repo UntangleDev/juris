@@ -33,6 +33,8 @@ defmodule Juris.GB.Vrn do
       :invalid_checksum
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @weights [8, 7, 6, 5, 4, 3, 2]

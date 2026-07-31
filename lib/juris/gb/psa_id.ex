@@ -25,6 +25,8 @@ defmodule Juris.GB.PsaId do
       {:ok, "B1234567"}
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @doc """

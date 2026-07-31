@@ -31,6 +31,8 @@ defmodule Juris.GB.Nino do
       :forbidden_prefix
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @forbidden_first_letters ~c"DFIQUV"

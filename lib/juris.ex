@@ -4,6 +4,7 @@ defmodule Juris do
 
   Identifier modules are grouped under an ISO 3166-1 alpha-2 namespace. Use
   the identifier module directly because each identifier has different rules.
+  Every identifier module implements the `Juris.Identifier` behaviour.
   The first supported namespace is `Juris.GB`. It contains tax, company,
   health, and education identifiers used in the United Kingdom.
 

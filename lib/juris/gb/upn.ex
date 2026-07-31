@@ -32,6 +32,8 @@ defmodule Juris.GB.Upn do
       :invalid_checksum
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @check_letters "ABCDEFGHJKLMNPQRTUVWXYZ"

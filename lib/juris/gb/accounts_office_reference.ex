@@ -33,6 +33,8 @@ defmodule Juris.GB.AccountsOfficeReference do
       :invalid_checksum
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
   alias Juris.GB.Modulus23
 

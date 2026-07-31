@@ -33,6 +33,8 @@ defmodule Juris.GB.Eori do
       :forbidden_prefix
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @permitted_prefixes ["GB", "XI"]

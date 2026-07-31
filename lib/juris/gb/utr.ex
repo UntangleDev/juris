@@ -32,6 +32,8 @@ defmodule Juris.GB.Utr do
       :invalid_checksum
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @weights [6, 7, 8, 9, 10, 5, 4, 3, 2]

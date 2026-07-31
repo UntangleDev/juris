@@ -4,6 +4,10 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 0.4.0 - 2026-08-01
+
+- Add the `Juris.Identifier` behaviour and apply it to every identifier module.
+
 ## 0.3.0 - 2026-08-01
 
 - Add Accounts Office, SDLT, ATED, Other Tax, and agent reference checksum validation.

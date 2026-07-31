@@ -34,6 +34,8 @@ defmodule Juris.GB.EmployerPayeReference do
       :invalid_structure
   """
 
+  @behaviour Juris.Identifier
+
   alias Juris.Error
 
   @doc """

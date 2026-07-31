@@ -22,7 +22,8 @@ defmodule Juris.GB do
 
   Use the identifier module directly. Each module owns its normalisation,
   structural rules, identifier-specific semantics, checksum rules, and display
-  format. Some identifiers apply to only one nation or administrative system
-  within the namespace. Each module states that boundary.
+  format. Every module implements `Juris.Identifier`. Some identifiers apply to
+  only one nation or administrative system within the namespace. Each module
+  states that boundary.
   """
 end
