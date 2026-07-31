@@ -2,9 +2,9 @@
 
 Juris is a pure Elixir library for parsing, normalising, formatting, and
 validating jurisdiction-specific administrative identifiers. Public identifier
-modules use ISO 3166-1 alpha-2 namespaces. The current implementation is
-`Juris.GB.Nino`. Implement UTR, VRN, and EORI only after this first increment is
-complete and their rules have independent source verification.
+modules use ISO 3166-1 alpha-2 namespaces. The current GB implementation covers
+NINO, UTR, VRN, and EORI values. Add another identifier only after its rules
+have independent source verification.
 
 The supported baseline is Elixir 1.15 with Erlang/OTP 26. The core package has
 no runtime dependency, Ecto integration, process, application callback, network

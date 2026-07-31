@@ -2,8 +2,14 @@ defmodule Juris.GB do
   @moduledoc """
   Contains validators for United Kingdom administrative identifiers.
 
-  `Juris.GB.Nino` is the first implemented identifier. Other GB identifier
-  modules will be added only after their rules and failure cases are verified
-  against authoritative sources.
+  The namespace contains these identifier modules:
+
+    * `Juris.GB.Nino`
+    * `Juris.GB.Utr`
+    * `Juris.GB.Vrn`
+    * `Juris.GB.Eori`
+
+  Use the identifier module directly. Each module owns its normalisation,
+  structural rules, checksum rules, and display format.
   """
 end
