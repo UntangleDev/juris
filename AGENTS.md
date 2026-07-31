@@ -3,8 +3,9 @@
 Juris is a pure Elixir library for parsing, normalising, formatting, and
 validating jurisdiction-specific administrative identifiers. Public identifier
 modules use ISO 3166-1 alpha-2 namespaces. The current GB implementation covers
-NINO, UTR, VRN, and EORI values. Add another identifier only after its rules
-have independent source verification.
+tax, company, health, and education identifiers. `Juris.GB` owns the current
+module list. Add another identifier only after its rules have independent
+source verification.
 
 The supported baseline is Elixir 1.15 with Erlang/OTP 26. The core package has
 no runtime dependency, Ecto integration, process, application callback, network
@@ -14,9 +15,10 @@ Offline validation proves only that a value satisfies the implemented rules.
 It does not prove that an authority issued the value or that the value belongs
 to a person or organisation.
 
-HMRC's open-source `domain` library is the primary source for UK validation
-rules and test cases. The relevant HMRC manuals provide administrative context.
-Pin durable rule references to a reviewed source revision. Do not infer an
+HMRC's open-source `domain` library is the primary source for HMRC validation
+rules and test cases. Use current primary sources from Companies House, NHS
+England, and the Department for Education for identifiers that they own. Pin
+durable source-code references to a reviewed revision. Do not infer an
 unpublished checksum or acceptance rule.
 
 ## Engineering preferences

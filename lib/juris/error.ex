@@ -16,6 +16,8 @@ defmodule Juris.Error do
     * `:invalid_structure` - the normalised value has the wrong shape.
     * `:forbidden_prefix` - the identifier authority excludes the prefix.
     * `:invalid_suffix` - the identifier authority excludes the suffix.
+    * `:invalid_authority_code` - the embedded authority code is not permitted.
+    * `:reserved_value` - the value is reserved and is not an identifier.
     * `:invalid_checksum` - the identifier has a checksum and it does not match.
 
   An identifier module returns only the reasons that apply to that identifier.
@@ -30,6 +32,8 @@ defmodule Juris.Error do
           | :invalid_structure
           | :forbidden_prefix
           | :invalid_suffix
+          | :invalid_authority_code
+          | :reserved_value
           | :invalid_checksum
 
   @typedoc "A validation error with a machine-readable reason."

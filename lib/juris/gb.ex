@@ -8,8 +8,21 @@ defmodule Juris.GB do
     * `Juris.GB.Utr`
     * `Juris.GB.Vrn`
     * `Juris.GB.Eori`
+    * `Juris.GB.AccountsOfficeReference`
+    * `Juris.GB.EmployerPayeReference`
+    * `Juris.GB.SdltReference`
+    * `Juris.GB.AtedUtr`
+    * `Juris.GB.OtherTaxReference`
+    * `Juris.GB.AgentReferenceNumber`
+    * `Juris.GB.PsaId`
+    * `Juris.GB.PspId`
+    * `Juris.GB.Crn`
+    * `Juris.GB.NhsNumber`
+    * `Juris.GB.Upn`
 
   Use the identifier module directly. Each module owns its normalisation,
-  structural rules, checksum rules, and display format.
+  structural rules, identifier-specific semantics, checksum rules, and display
+  format. Some identifiers apply to only one nation or administrative system
+  within the namespace. Each module states that boundary.
   """
 end
