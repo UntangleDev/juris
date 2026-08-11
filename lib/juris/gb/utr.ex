@@ -6,8 +6,9 @@ defmodule Juris.GB.Utr do
   checker. The first digit is a check digit. A Self Assessment UTR can also
   have `K` at the start or end. The `K` is not part of the checksum.
 
-  Normalisation changes `K` to uppercase and removes ASCII spaces. It does not
-  remove tabs, hyphens, punctuation, or extra digits.
+  Normalisation changes ASCII `k` to `K` and removes ASCII spaces. It does not
+  change non-ASCII letters or remove tabs, hyphens, punctuation, or extra
+  digits.
 
   [HMRC service design guidance](https://design.tax.service.gov.uk/hmrc-design-patterns/unique-taxpayer-reference/)
   also describes thirteen-digit references. The reviewed HMRC checksum source
@@ -42,7 +43,7 @@ defmodule Juris.GB.Utr do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -120,7 +121,7 @@ defmodule Juris.GB.Utr do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

@@ -5,10 +5,10 @@ defmodule Juris.GB.Nino do
   A compact NINO has the form `AA999999A`. The prefix has permitted letters
   and excludes specific pairs. The suffix is `A`, `B`, `C`, or `D`.
 
-  Normalisation changes letters to uppercase and removes ASCII spaces. It does
-  not remove tabs, hyphens, or other punctuation. This narrow rule accepts the
-  standard spaced display form without changing unrelated input into a
-  plausible identifier.
+  Normalisation changes ASCII letters to uppercase and removes ASCII spaces.
+  It does not change non-ASCII letters or remove tabs, hyphens, or other
+  punctuation. This narrow rule accepts the standard spaced display form
+  without changing unrelated input into a plausible identifier.
 
   NINOs do not have a checksum rule. This module checks form, prefix, and
   suffix only. It does not check issuance, status, or assignment to a person.
@@ -42,7 +42,7 @@ defmodule Juris.GB.Nino do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -141,7 +141,7 @@ defmodule Juris.GB.Nino do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

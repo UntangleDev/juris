@@ -5,8 +5,9 @@ defmodule Juris.GB.SdltReference do
   An SDLT transaction reference has eleven characters: nine digits, `M`, and
   a check letter. HMRC calculates the check letter with a modulus-23 check.
 
-  Normalisation changes letters to uppercase and removes ASCII spaces. It does
-  not remove tabs, hyphens, or other punctuation.
+  Normalisation changes ASCII letters to uppercase and removes ASCII spaces.
+  It does not change non-ASCII letters or remove tabs, hyphens, or other
+  punctuation.
 
   This module does not check whether HMRC issued the reference, whether a
   transaction exists, whether tax is due, or whether the reference belongs to
@@ -41,7 +42,7 @@ defmodule Juris.GB.SdltReference do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -115,7 +116,7 @@ defmodule Juris.GB.SdltReference do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

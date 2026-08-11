@@ -4,6 +4,9 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+- Restrict identifier case normalisation to ASCII letters so that Unicode case
+  mappings cannot produce a plausible ASCII identifier.
+
 ## 0.4.0 - 2026-08-01
 
 - Add the `Juris.Identifier` behaviour and apply it to every identifier module.

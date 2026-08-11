@@ -7,8 +7,9 @@ defmodule Juris.GB.Crn do
   shorter than eight characters receive leading zeroes. Prefixed values receive
   leading zeroes after the prefix.
 
-  Normalisation changes letters to uppercase, removes ASCII spaces, and adds
-  required leading zeroes. It does not remove tabs, hyphens, or punctuation.
+  Normalisation changes ASCII letters to uppercase, removes ASCII spaces, and
+  adds required leading zeroes. It does not change non-ASCII letters or remove
+  tabs, hyphens, or punctuation.
 
   Companies House publishes no checksum for a CRN. Validation therefore proves
   only that the value has a documented structure and prefix. It does not check
@@ -44,10 +45,11 @@ defmodule Juris.GB.Crn do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces, changes letters to uppercase, and pads a
-  recognised structural form to eight characters. It raises `ArgumentError`
-  when the input is not a valid UTF-8 string. Pass external input to
-  `validate/1` when the caller needs a matchable error.
+  The function removes ASCII spaces, changes ASCII letters to uppercase, and
+  pads a recognised structural form to eight characters. It leaves non-ASCII
+  letters unchanged. It raises `ArgumentError` when the input is not a valid
+  UTF-8 string. Pass external input to `validate/1` when the caller needs a
+  matchable error.
   """
   @spec compact(String.t()) :: String.t()
   def compact(value) when is_binary(value) do
@@ -116,7 +118,7 @@ defmodule Juris.GB.Crn do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
     |> pad_to_canonical_length()
   end
 

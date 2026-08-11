@@ -4,8 +4,8 @@ defmodule Juris.GB.PsaId do
   Administrator ID.
 
   A PSA ID has one ASCII letter followed by seven digits. Normalisation changes
-  the letter to uppercase and removes ASCII spaces. It does not remove tabs,
-  hyphens, or other punctuation.
+  the ASCII letter to uppercase and removes ASCII spaces. It does not change
+  non-ASCII letters or remove tabs, hyphens, or other punctuation.
 
   HMRC publishes no checksum for a PSA ID. Validation therefore proves
   structure only. It does not check issuance, enrolment, account status, or
@@ -32,8 +32,9 @@ defmodule Juris.GB.PsaId do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
-  raises `ArgumentError` when the input is not a valid UTF-8 string.
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
+  leaves all other characters unchanged. It raises `ArgumentError` when the
+  input is not a valid UTF-8 string.
   """
   @spec compact(String.t()) :: String.t()
   def compact(value) when is_binary(value) do
@@ -103,7 +104,7 @@ defmodule Juris.GB.PsaId do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

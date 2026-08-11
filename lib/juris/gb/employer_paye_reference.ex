@@ -8,9 +8,9 @@ defmodule Juris.GB.EmployerPayeReference do
   accepts the complete documented alphanumeric range instead of only the
   newer system-generated form.
 
-  Normalisation changes letters to uppercase and removes ASCII spaces. It
-  preserves the required slash. It does not remove tabs, hyphens, or other
-  punctuation.
+  Normalisation changes ASCII letters to uppercase and removes ASCII spaces.
+  It does not change non-ASCII letters. It preserves the required slash and
+  does not remove tabs, hyphens, or other punctuation.
 
   HMRC publishes no offline checksum for this identifier. Validation therefore
   proves structure only. It does not check issuance, status, the office number,
@@ -41,7 +41,7 @@ defmodule Juris.GB.EmployerPayeReference do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -115,7 +115,7 @@ defmodule Juris.GB.EmployerPayeReference do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

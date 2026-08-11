@@ -6,8 +6,9 @@ defmodule Juris.GB.AtedUtr do
   modulus-23 check letter in its second position. HMRC supports a numeric
   legacy form and a form that contains `AT`.
 
-  Normalisation changes letters to uppercase and removes ASCII spaces. It does
-  not remove tabs, hyphens, or other punctuation.
+  Normalisation changes ASCII letters to uppercase and removes ASCII spaces.
+  It does not change non-ASCII letters or remove tabs, hyphens, or other
+  punctuation.
 
   This module does not check whether HMRC issued the UTR, whether it is active,
   whether an ATED return exists, or whether it belongs to an organisation.
@@ -43,7 +44,7 @@ defmodule Juris.GB.AtedUtr do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -117,7 +118,7 @@ defmodule Juris.GB.AtedUtr do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do

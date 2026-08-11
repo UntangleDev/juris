@@ -5,8 +5,9 @@ defmodule Juris.GB.AgentReferenceNumber do
   An ARN has four letters followed by seven digits. The last three letters of
   the prefix are `ARN`; the first letter is a modulus-23 check character.
 
-  Normalisation changes letters to uppercase and removes ASCII spaces. It does
-  not remove tabs, hyphens, or other punctuation.
+  Normalisation changes ASCII letters to uppercase and removes ASCII spaces.
+  It does not change non-ASCII letters or remove tabs, hyphens, or other
+  punctuation.
 
   This module does not check whether HMRC issued the ARN, whether the related
   agent services account is active, or whether the ARN belongs to an agent.
@@ -42,7 +43,7 @@ defmodule Juris.GB.AgentReferenceNumber do
   @doc """
   Returns the canonical compact representation without validating it.
 
-  The function removes ASCII spaces and changes letters to uppercase. It
+  The function removes ASCII spaces and changes ASCII letters to uppercase. It
   leaves all other characters unchanged. It raises `ArgumentError` when the
   input is not a valid UTF-8 string. Pass external input to `validate/1` when
   the caller needs a matchable error.
@@ -116,7 +117,7 @@ defmodule Juris.GB.AgentReferenceNumber do
   defp normalise(value) do
     value
     |> String.replace(" ", "")
-    |> String.upcase()
+    |> String.upcase(:ascii)
   end
 
   defp validate_encoding(value) do
