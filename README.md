@@ -9,9 +9,9 @@ Juris is a pure Elixir library that parses, normalises, formats, and validates
 jurisdiction-specific administrative identifiers. Modules use ISO 3166-1
 alpha-2 namespaces so that each jurisdiction owns its rules.
 
-The GB namespace contains tax, company, health, and education identifiers used
-in the United Kingdom. Some identifiers apply to one nation or administrative
-system. Each module states its exact boundary.
+The GB namespace contains tax, company, identity, health, and education
+identifiers used in the United Kingdom. Some identifiers apply to one nation or
+administrative system. Each module states its exact boundary.
 
 Juris performs offline validation only. A successful result means that the
 input has the required form. It does not prove that an authority issued the
@@ -54,6 +54,9 @@ Juris.GB.AccountsOfficeReference.validate("123 pw 12345678")
 
 Juris.GB.Crn.validate("sc 1234")
 # => {:ok, "SC001234"}
+
+Juris.GB.PassportNumber.validate("123 456 789")
+# => {:ok, "123456789"}
 
 Juris.GB.NhsNumber.format("450-557-7104")
 # => {:ok, "450 557 7104"}
@@ -137,6 +140,10 @@ for those identifiers.
 leading zeroes and validates documented authority prefixes. A CRN has no
 published checksum.
 
+`Juris.GB.PassportNumber` requires nine digits. It validates structure only.
+It does not verify issuance, passport status, ownership, or the separate
+machine-readable zone check digit.
+
 `Juris.GB.NhsNumber` validates the NHS modulus-11 check digit, refuses reserved
 sentinel values, and formats the result in the `3 3 4` display form. It applies
 to England, Wales, and the Isle of Man. It does not validate Scottish CHI or
@@ -177,6 +184,11 @@ CRN rules use the HMRC
 [Company Registration Number glossary](https://www.gov.uk/hmrc-internal-manuals/cotax-manual/com100)
 and the Companies House
 [URI customer guide](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/809682/uniformResourceIdentifiersCustomerGuide.pdf).
+
+UK passport number structure uses HM Passport Office's
+[basic passport checks](https://www.gov.uk/government/publications/basic-passport-checks/basic-passport-checks-accessible)
+and current
+[DVLA identity guidance](https://www.gov.uk/id-for-driving-licence).
 
 NHS number rules use the NHS England
 [NHS number guidance](https://digital.nhs.uk/services/personal-demographics-service/nhs-number)

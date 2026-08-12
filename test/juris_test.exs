@@ -15,6 +15,7 @@ defmodule JurisTest do
     Juris.GB.PsaId,
     Juris.GB.PspId,
     Juris.GB.Crn,
+    Juris.GB.PassportNumber,
     Juris.GB.NhsNumber,
     Juris.GB.Upn
   ]

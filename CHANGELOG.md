@@ -6,6 +6,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 - Restrict identifier case normalisation to ASCII letters so that Unicode case
   mappings cannot produce a plausible ASCII identifier.
+- Add structural validation for UK passport numbers.
 
 ## 0.4.0 - 2026-08-01
 
